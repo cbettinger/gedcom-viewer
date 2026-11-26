@@ -11,7 +11,7 @@ import bettinger.gedcomviewer.views.TableModel;
 public class MediaTableModel extends TableModel<Media> {
 
 	public MediaTableModel(final GEDCOM gedcom, final String searchQuery) {
-		super(new String[] { I18N.get("No"), I18N.get("Title"), I18N.get("Format"), I18N.get("File"), I18N.get("Type"), I18N.get("Notes"), I18N.get("Sources"), I18N.get("References"), I18N.get("LastChange") }, gedcom.getMedia(searchQuery));
+		super(new String[] { I18N.get("No"), I18N.get("Title"), I18N.get("Type"), I18N.get("File"), I18N.get("Format"), I18N.get("Notes"), I18N.get("Sources"), I18N.get("References"), I18N.get("LastChange") }, gedcom.getMedia(searchQuery));
 	}
 
 	@Override
@@ -22,9 +22,9 @@ public class MediaTableModel extends TableModel<Media> {
 		return switch (col) {
 			case 0 -> media.getNumber();
 			case 1 -> media.getTitle();
-			case 2 -> media.getFormat();
+			case 2 -> type == null ? "" : I18N.get(type.toString());
 			case 3 -> media.getFile();
-			case 4 -> type == null ? "" : I18N.get(type.toString());
+			case 4 -> media.getFormat();
 			case 5 -> media.getNotes().size();
 			case 6 -> media.getSourceCitations().size();
 			case 7 -> media.getReferences().size();
