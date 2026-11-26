@@ -1,9 +1,11 @@
 package bettinger.gedcomviewer.views.tabs.tablemodels;
 
 import java.time.LocalDateTime;
+import java.util.stream.Collectors;
 
 import bettinger.gedcomviewer.I18N;
 import bettinger.gedcomviewer.model.GEDCOM;
+import bettinger.gedcomviewer.model.Repository;
 import bettinger.gedcomviewer.model.Source;
 import bettinger.gedcomviewer.views.TableModel;
 
@@ -17,18 +19,12 @@ public class SourcesTableModel extends TableModel<Source> {
 	public Object getValueAt(final int row, final int col) {
 		final var source = getItemAt(row);
 
-		final var repo = switch (source.getRepositories().size()) {
-			case 0 -> "";
-			case 1 -> source.getRepositories().getFirst().getName();
-			default -> Integer.toString(source.getRepositories().size());
-		};
-
 		return switch (col) {
 			case 0 -> source.getNumber();
 			case 1 -> source.getAbbreviation();
 			case 2 -> source.getAuthor();
 			case 3 -> source.getTitle();
-			case 4 -> repo;
+			case 4 -> source.getRepositories().stream().map(Repository::getName).collect(Collectors.joining("; "));
 			case 5 -> source.getMedia().size();
 			case 6 -> source.getNotes().size();
 			case 7 -> source.getReferences().size();
